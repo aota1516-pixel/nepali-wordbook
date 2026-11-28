@@ -4,43 +4,471 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF8F5">
-  <meta name="description" content="ネパール語の基本単語をカードで学べる日本語の単語帳です。">
+  <meta name="description" content="レベル別・コース別にネパール語の単語を学べる日本語の単語帳です。">
   <title>नेपाली शब्दकोश | ネパール語単語帳</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#faf8f5;--card:#fff;--subtle:#f2efe9;--ink:#2b2a27;--muted:#777168;--green:#2f5d50;--green-pale:#e8f0ed;--amber:#c67d3b;--amber-pale:#f9efe6;--line:#e6e1d8;--shadow:0 12px 32px #2b2a2710;--radius:18px}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans JP',sans-serif}.dev{font-family:'Noto Sans Devanagari',sans-serif}.serif{font-family:'Shippori Mincho',serif}button,input{font:inherit}button{cursor:pointer}header{background:#fffc;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}.bar,main,footer{width:min(1020px,calc(100% - 40px));margin:auto}.bar{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--green-pale);color:var(--green);font-size:23px}.brand h1{font-size:16px;line-height:1.3;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.progress{font-size:13px;color:var(--muted);white-space:nowrap}main{padding:42px 0 54px}.intro{margin-bottom:24px}.eyebrow{margin:0 0 6px;color:var(--green);font-size:12px;letter-spacing:.14em;font-weight:700}.intro h2{margin:0;font-size:clamp(25px,4vw,34px)}.intro>p:last-child{margin:8px 0 0;color:var(--muted);font-size:14px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:20px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.study{padding:clamp(22px,4vw,38px);text-align:center;min-height:385px}.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.tag{border-radius:99px;background:var(--amber-pale);color:var(--amber);padding:4px 11px;font-weight:700}.word{padding:34px 0 26px}.nepali{color:var(--green);font-size:clamp(42px,8vw,60px);font-weight:700;line-height:1.45}.roman{color:var(--muted);margin-top:5px;letter-spacing:.04em}.meaning{min-height:34px;margin-top:18px;font-size:20px;font-weight:700}.hidden{font-size:14px;font-weight:400;color:#aaa}.actions,.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.btn{border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:9px 15px;font-size:13px;font-weight:700;transition:.15s}.btn:hover:not(:disabled){background:var(--subtle)}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover:not(:disabled){background:#24493f}.success{background:var(--green-pale);border-color:var(--green-pale);color:var(--green)}.nav{justify-content:space-between;margin-top:22px}.btn:disabled{opacity:.42;cursor:not-allowed}.list{overflow:hidden}.list-head{padding:17px;border-bottom:1px solid var(--line)}.list-head h3{margin:0 0 11px;font-size:15px}.search{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:10px 12px;outline:none;font-size:13px}.search:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-pale)}.items{list-style:none;padding:0;margin:0;max-height:405px;overflow:auto}.item{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;text-align:left;padding:12px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px}.item:hover,.item[aria-current=true]{background:var(--green-pale)}.item-text{min-width:0}.item-word{display:block;color:var(--green);font-size:17px;font-weight:700}.item-meaning{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.check{color:var(--green);font-weight:700}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}footer{padding:0 0 22px;text-align:center;color:#98938b;font-size:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:720px){.layout{grid-template-columns:1fr}.items{max-height:270px}main{padding-top:30px}}@media(max-width:440px){.bar,main,footer{width:calc(100% - 28px)}.bar{height:66px}.progress{font-size:11px}.study{min-height:350px}.word{padding:28px 0 20px}}
+    :root {
+      --bg: #faf8f5;
+      --card: #fff;
+      --subtle: #f2efe9;
+      --ink: #2b2a27;
+      --muted: #777168;
+      --green: #2f5d50;
+      --green-pale: #e8f0ed;
+      --amber: #c67d3b;
+      --amber-pale: #f9efe6;
+      --line: #e6e1d8;
+      --shadow: 0 12px 32px #2b2a2710;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Noto Sans JP", sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .dev { font-family: "Noto Sans Devanagari", sans-serif; }
+    .serif { font-family: "Shippori Mincho", serif; }
+    header { background: #fffc; border-bottom: 1px solid var(--line); }
+    .bar, main, footer { width: min(1020px, calc(100% - 40px)); margin: auto; }
+    .bar { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: var(--green-pale); color: var(--green); font-size: 23px; }
+    .brand h1 { margin: 0; font-size: 16px; line-height: 1.3; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .progress { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    main { padding: 38px 0 50px; }
+    .intro { margin-bottom: 22px; }
+    .eyebrow { margin: 0 0 6px; color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+    .intro h2 { margin: 0; font-size: clamp(25px, 4vw, 34px); }
+    .intro > p:last-child { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+    .course-picker { display: grid; grid-template-columns: minmax(160px, .7fr) minmax(220px, 1.3fr); gap: 14px; padding: 17px; margin-bottom: 18px; }
+    .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .select, .search { width: 100%; min-height: 42px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); padding: 9px 11px; outline: none; }
+    .select:focus, .search:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-pale); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .85fr); gap: 20px; align-items: start; }
+    .study { min-height: 385px; padding: clamp(22px, 4vw, 38px); text-align: center; }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; }
+    .tag { border-radius: 99px; background: var(--amber-pale); color: var(--amber); padding: 4px 11px; font-weight: 700; }
+    .word { padding: 34px 0 26px; }
+    .nepali { color: var(--green); font-size: clamp(42px, 8vw, 60px); font-weight: 700; line-height: 1.45; }
+    .roman { margin-top: 5px; color: var(--muted); letter-spacing: .04em; }
+    .meaning { min-height: 34px; margin-top: 18px; font-size: 20px; font-weight: 700; }
+    .meaning.hidden { color: #aaa; font-size: 14px; font-weight: 400; }
+    .actions, .nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .btn { border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); padding: 9px 15px; font-size: 13px; font-weight: 700; transition: background .15s ease; }
+    .btn:hover:not(:disabled) { background: var(--subtle); }
+    .primary { border-color: var(--green); background: var(--green); color: #fff; }
+    .primary:hover:not(:disabled) { background: #24493f; }
+    .success { border-color: var(--green-pale); background: var(--green-pale); color: var(--green); }
+    .nav { justify-content: space-between; margin-top: 22px; }
+    .btn:disabled { opacity: .42; cursor: not-allowed; }
+    .list { overflow: hidden; }
+    .list-head { padding: 17px; border-bottom: 1px solid var(--line); }
+    .list-head h3 { margin: 0 0 4px; font-size: 15px; }
+    .course-progress { margin: 0 0 11px; color: var(--muted); font-size: 12px; }
+    .items { max-height: 420px; overflow: auto; margin: 0; padding: 0; list-style: none; }
+    .item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 17px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; text-align: left; }
+    .item:hover, .item[aria-current="true"] { background: var(--green-pale); }
+    .item-text { min-width: 0; }
+    .item-word { display: block; color: var(--green); font-size: 17px; font-weight: 700; }
+    .item-meaning { display: block; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .check { color: var(--green); font-weight: 700; }
+    .empty { padding: 20px; color: var(--muted); font-size: 13px; text-align: center; }
+    footer { padding: 0 0 22px; color: #98938b; font-size: 12px; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .items { max-height: 300px; }
+      main { padding-top: 28px; }
+    }
+    @media (max-width: 480px) {
+      .bar, main, footer { width: calc(100% - 28px); }
+      .bar { min-height: 66px; }
+      .progress { font-size: 11px; }
+      .course-picker { grid-template-columns: 1fr; gap: 10px; }
+      .study { min-height: 350px; }
+      .word { padding: 28px 0 20px; }
+    }
   </style>
 </head>
 <body>
-  <header><div class="bar"><div class="brand"><div class="mark dev" aria-hidden="true">अ</div><div><h1 class="serif">नेपाली शब्दकोश</h1><p>ネパール語単語帳</p></div></div><div class="progress" id="progress" aria-live="polite"></div></div></header>
-  <main><section class="intro"><p class="eyebrow">DAILY NEPALI</p><h2 class="serif">ことばを、ひとつずつ。</h2><p>カードをめくりながら、ネパール語の基本単語を学びましょう。</p></section>
-    <div class="layout"><section class="panel study" aria-label="単語カード"><div class="meta"><span id="count"></span><span class="tag" id="category"></span></div><div class="word" aria-live="polite"><div class="nepali dev" id="nepali"></div><div class="roman" id="roman"></div><div class="meaning hidden" id="meaning">意味を見るボタンを押してください</div></div><div class="actions"><button class="btn primary" id="reveal" type="button">意味を見る</button><button class="btn" id="learn" type="button">学習済みにする</button></div><div class="nav"><button class="btn" id="prev" type="button">← 前の単語</button><button class="btn" id="next" type="button">次の単語 →</button></div></section>
-    <aside class="panel list" aria-label="単語一覧"><div class="list-head"><h3>単語一覧</h3><label><span class="sr-only">単語を検索</span><input class="search" id="search" type="search" placeholder="単語・意味を検索..."></label></div><ul class="items" id="items"></ul></aside></div>
-  </main><footer>毎日の小さな学びを大切に。</footer>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <div class="mark dev" aria-hidden="true">अ</div>
+        <div><h1 class="serif">नेपाली शब्दकोश</h1><p>ネパール語単語帳</p></div>
+      </div>
+      <div class="progress" id="progress" aria-live="polite"></div>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">DAILY NEPALI</p>
+      <h2 class="serif">ことばを、ひとつずつ。</h2>
+      <p>レベルとコースを選んで、20単語ずつ学びましょう。</p>
+    </section>
+    <section class="panel course-picker" aria-label="学習コース">
+      <div class="field">
+        <label for="levelSelect">レベル</label>
+        <select class="select" id="levelSelect">
+          <option value="beginner">入門</option>
+          <option value="elementary">初級</option>
+          <option value="intermediate">中級</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="courseSelect">コース</label>
+        <select class="select" id="courseSelect"></select>
+      </div>
+    </section>
+    <div class="layout">
+      <section class="panel study" aria-label="単語カード">
+        <div class="meta"><span id="count"></span><span class="tag" id="category"></span></div>
+        <div class="word" aria-live="polite">
+          <div class="nepali dev" id="nepali"></div>
+          <div class="roman" id="roman"></div>
+          <div class="meaning hidden" id="meaning">意味を見るボタンを押してください</div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="reveal" type="button">意味を見る</button>
+          <button class="btn" id="learn" type="button">学習済みにする</button>
+        </div>
+        <div class="nav">
+          <button class="btn" id="prev" type="button">← 前の単語</button>
+          <button class="btn" id="next" type="button">次の単語 →</button>
+        </div>
+      </section>
+      <aside class="panel list" aria-label="コース内の単語一覧">
+        <div class="list-head">
+          <h3 id="listTitle">コースの単語</h3>
+          <p class="course-progress" id="courseProgress" aria-live="polite"></p>
+          <label><span class="sr-only">このコースの単語を検索</span><input class="search" id="search" type="search" placeholder="単語・意味を検索..."></label>
+        </div>
+        <ul class="items" id="items"></ul>
+      </aside>
+    </div>
+  </main>
+  <footer>毎日の小さな学びを大切に。</footer>
   <script>
-    const words=[
-      {nepali:'नमस्ते',roman:'namaste',meaning:'こんにちは',category:'あいさつ'},
-      {nepali:'धन्यवाद',roman:'dhanyabad',meaning:'ありがとうございます',category:'あいさつ'},
-      {nepali:'पानी',roman:'pani',meaning:'水',category:'日常'},
-      {nepali:'राम्रो',roman:'ramro',meaning:'良い・すてき',category:'基本'},
-      {nepali:'माफ गर्नुहोस्',roman:'maaf garnuhos',meaning:'すみません',category:'あいさつ'},
-      {nepali:'धेरै',roman:'dherai',meaning:'たくさん・とても',category:'基本'},
-      {nepali:'घर',roman:'ghar',meaning:'家',category:'日常'},
-      {nepali:'मित्र',roman:'mitra',meaning:'友だち',category:'人'},
-      {nepali:'खाना',roman:'khana',meaning:'食べ物・ごはん',category:'日常'},
-      {nepali:'सुन्दर',roman:'sundar',meaning:'美しい',category:'基本'}
+    const levelNames = {
+      beginner: "入門",
+      elementary: "初級",
+      intermediate: "中級"
+    };
+    const courses = [
+      {
+        id: "beginner-1", level: "beginner", title: "あいさつ・基本",
+        words: [
+          ["नमस्ते", "namaste", "こんにちは", "あいさつ"],
+          ["धन्यवाद", "dhanyabad", "ありがとうございます", "あいさつ"],
+          ["कृपया", "kripaya", "どうぞ・お願いします", "あいさつ"],
+          ["माफ गर्नुहोस्", "maaf garnuhos", "すみません", "あいさつ"],
+          ["हुन्छ", "huncha", "はい・大丈夫です", "返事"],
+          ["हुँदैन", "hudaina", "いいえ・できません", "返事"],
+          ["हो", "ho", "はい・そうです", "返事"],
+          ["होइन", "hoina", "いいえ・違います", "返事"],
+          ["के", "ke", "何", "疑問詞"],
+          ["को", "ko", "誰", "疑問詞"],
+          ["कहाँ", "kaha", "どこ", "疑問詞"],
+          ["कहिले", "kahile", "いつ", "疑問詞"],
+          ["कसरी", "kasari", "どのように", "疑問詞"],
+          ["किन", "kina", "なぜ", "疑問詞"],
+          ["राम्रो", "ramro", "良い・すてき", "形容詞"],
+          ["नराम्रो", "naramro", "悪い", "形容詞"],
+          ["ठीक", "thik", "大丈夫・正しい", "形容詞"],
+          ["धेरै", "dherai", "たくさん・とても", "基本"],
+          ["थोरै", "thorai", "少し", "基本"],
+          ["छ", "cha", "あります・います", "基本"]
+        ]
+      },
+      {
+        id: "beginner-2", level: "beginner", title: "家族・身近なもの",
+        words: [
+          ["घर", "ghar", "家", "場所"],
+          ["परिवार", "parivar", "家族", "人"],
+          ["आमा", "ama", "母", "家族"],
+          ["बुबा", "buba", "父", "家族"],
+          ["दाइ", "dai", "兄", "家族"],
+          ["दिदी", "didi", "姉", "家族"],
+          ["भाइ", "bhai", "弟", "家族"],
+          ["बहिनी", "bahini", "妹", "家族"],
+          ["साथी", "sathi", "友だち", "人"],
+          ["मान्छे", "manche", "人", "人"],
+          ["नाम", "naam", "名前", "基本"],
+          ["देश", "desh", "国", "場所"],
+          ["भाषा", "bhasa", "言語", "基本"],
+          ["नेपाली", "nepali", "ネパール語・ネパール人", "基本"],
+          ["जापानी", "japani", "日本語・日本人", "基本"],
+          ["किताब", "kitab", "本", "もの"],
+          ["कलम", "kalam", "ペン", "もの"],
+          ["फोन", "phon", "電話", "もの"],
+          ["पानी", "pani", "水", "食べ物"],
+          ["खाना", "khana", "食べ物・ごはん", "食べ物"]
+        ]
+      },
+      {
+        id: "elementary-1", level: "elementary", title: "時間・移動",
+        words: [
+          ["बिहान", "bihan", "朝", "時間"],
+          ["दिउँसो", "diuso", "昼・午後", "時間"],
+          ["साँझ", "sanjh", "夕方", "時間"],
+          ["रात", "raat", "夜", "時間"],
+          ["आज", "aaja", "今日", "時間"],
+          ["भोलि", "bholi", "明日", "時間"],
+          ["हिजो", "hijo", "昨日", "時間"],
+          ["समय", "samaya", "時間", "時間"],
+          ["बाटो", "bato", "道", "移動"],
+          ["सहर", "sahar", "町・都市", "場所"],
+          ["गाउँ", "gaun", "村", "場所"],
+          ["बस", "bas", "バス", "乗り物"],
+          ["गाडी", "gadi", "車", "乗り物"],
+          ["ट्याक्सी", "tyaksi", "タクシー", "乗り物"],
+          ["रेल", "rel", "列車", "乗り物"],
+          ["टिकट", "tikat", "切符", "移動"],
+          ["स्टेशन", "stesana", "駅", "場所"],
+          ["दायाँ", "daya", "右", "方向"],
+          ["बायाँ", "baya", "左", "方向"],
+          ["नजिक", "najik", "近い", "場所"]
+        ]
+      },
+      {
+        id: "elementary-2", level: "elementary", title: "買い物・食事",
+        words: [
+          ["पसल", "pasal", "店", "買い物"],
+          ["बजार", "bajar", "市場", "買い物"],
+          ["पैसा", "paisa", "お金", "買い物"],
+          ["मूल्य", "mulya", "値段・価格", "買い物"],
+          ["सस्तो", "sasto", "安い", "買い物"],
+          ["महँगो", "mahango", "高い", "買い物"],
+          ["किन्नु", "kinnu", "買う", "動詞"],
+          ["बेच्नु", "bechnu", "売る", "動詞"],
+          ["फलफूल", "phalphul", "果物", "食べ物"],
+          ["स्याउ", "syau", "りんご", "食べ物"],
+          ["केरा", "kera", "バナナ", "食べ物"],
+          ["दूध", "dudh", "牛乳", "食べ物"],
+          ["चिया", "chiya", "お茶", "飲み物"],
+          ["कफी", "kafi", "コーヒー", "飲み物"],
+          ["भात", "bhat", "ご飯", "食べ物"],
+          ["रोटी", "roti", "パン・ロティ", "食べ物"],
+          ["मासु", "masu", "肉", "食べ物"],
+          ["तरकारी", "tarkari", "野菜・カレー", "食べ物"],
+          ["मिठो", "mitho", "おいしい・甘い", "味"],
+          ["बिल", "bil", "会計・伝票", "買い物"]
+        ]
+      },
+      {
+        id: "intermediate-1", level: "intermediate", title: "学校・仕事",
+        words: [
+          ["विद्यालय", "vidyalaya", "学校", "学び"],
+          ["विद्यार्थी", "vidyarthi", "学生", "学び"],
+          ["शिक्षक", "shikshak", "先生・教師", "学び"],
+          ["कार्यालय", "karyalaya", "事務所・オフィス", "仕事"],
+          ["काम", "kaam", "仕事・作業", "仕事"],
+          ["कर्मचारी", "karmachari", "従業員", "仕事"],
+          ["बैठक", "baithak", "会議", "仕事"],
+          ["प्रश्न", "prashna", "質問", "学び"],
+          ["उत्तर", "uttar", "答え", "学び"],
+          ["सिक्नु", "siknu", "学ぶ", "動詞"],
+          ["पढ्नु", "padhnu", "読む・勉強する", "動詞"],
+          ["लेख्नु", "lekhnu", "書く", "動詞"],
+          ["बोल्नु", "bolnu", "話す", "動詞"],
+          ["सुन्नु", "sunnu", "聞く", "動詞"],
+          ["बुझ्नु", "bujhnu", "理解する", "動詞"],
+          ["थाहा", "thaha", "知識・知っていること", "基本"],
+          ["विचार", "vichar", "考え・意見", "基本"],
+          ["समस्या", "samasya", "問題", "基本"],
+          ["समाधान", "samadhan", "解決", "基本"],
+          ["प्रयास", "prayas", "努力・試み", "基本"]
+        ]
+      },
+      {
+        id: "intermediate-2", level: "intermediate", title: "気持ち・自然",
+        words: [
+          ["खुसी", "khusi", "うれしい・幸せ", "気持ち"],
+          ["दुःखी", "dukhi", "悲しい", "気持ち"],
+          ["डर", "dar", "恐れ・怖さ", "気持ち"],
+          ["आशा", "asha", "希望", "気持ち"],
+          ["माया", "maya", "愛情", "気持ち"],
+          ["स्वास्थ्य", "swasthya", "健康", "暮らし"],
+          ["मौसम", "mausam", "天気・季節", "自然"],
+          ["वर्षा", "varsha", "雨・降雨", "自然"],
+          ["हावा", "hava", "風・空気", "自然"],
+          ["पहाड", "pahad", "山・丘", "自然"],
+          ["नदी", "nadi", "川", "自然"],
+          ["जंगल", "jangal", "森・ジャングル", "自然"],
+          ["जनावर", "janavar", "動物", "自然"],
+          ["वातावरण", "vatawaran", "環境・雰囲気", "自然"],
+          ["स्वतन्त्रता", "swatantrata", "自由", "社会"],
+          ["अवसर", "avasar", "機会", "社会"],
+          ["अनुभव", "anubhav", "経験", "社会"],
+          ["निर्णय", "nirnaya", "決定・判断", "社会"],
+          ["जिम्मेवारी", "jimmewari", "責任", "社会"],
+          ["सम्भावना", "sambhavana", "可能性", "社会"]
+        ]
+      }
     ];
-    const learned=new Set(JSON.parse(localStorage.getItem('nepali-learned')||'[]'));
-    let active=0,shown=false;
-    const $=id=>document.getElementById(id);
-    function filtered(){const q=$('search').value.trim().toLocaleLowerCase();return words.map((w,i)=>({...w,i})).filter(w=>!q||[w.nepali,w.roman,w.meaning,w.category].some(v=>v.toLocaleLowerCase().includes(q)))}
-    function render(){const w=words[active],list=filtered(),pos=list.findIndex(x=>x.i===active);$('nepali').textContent=w.nepali;$('roman').textContent=w.roman;$('category').textContent=w.category;$('count').textContent=`${active+1} / ${words.length}`;$('progress').textContent=`学習済み ${learned.size} / ${words.length}`;$('meaning').textContent=shown?w.meaning:'意味を見るボタンを押してください';$('meaning').classList.toggle('hidden',!shown);$('reveal').textContent=shown?'意味を隠す':'意味を見る';$('learn').textContent=learned.has(active)?'✓ 学習済み':'学習済みにする';$('learn').classList.toggle('success',learned.has(active));$('prev').disabled=pos<=0;$('next').disabled=pos<0||pos>=list.length-1;
-      const ul=$('items');ul.replaceChildren();if(!list.length){const li=document.createElement('li');li.className='empty';li.textContent='該当する単語がありません';ul.append(li);return}for(const item of list){const li=document.createElement('li'),b=document.createElement('button'),text=document.createElement('span'),n=document.createElement('span'),m=document.createElement('span'),mark=document.createElement('span');b.type='button';b.className='item';b.setAttribute('aria-current',String(item.i===active));b.setAttribute('aria-label',`${item.nepali}、${item.meaning}`);text.className='item-text';n.className='item-word dev';n.textContent=item.nepali;m.className='item-meaning';m.textContent=item.meaning;text.append(n,m);mark.className='check';mark.textContent=learned.has(item.i)?'✓':'';b.append(text,mark);b.addEventListener('click',()=>{active=item.i;shown=false;render()});li.append(b);ul.append(li)}}
-    $('reveal').addEventListener('click',()=>{shown=!shown;render()});$('learn').addEventListener('click',()=>{learned.has(active)?learned.delete(active):learned.add(active);localStorage.setItem('nepali-learned',JSON.stringify([...learned]));render()});$('search').addEventListener('input',render);$('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));function move(step){const list=filtered(),pos=list.findIndex(x=>x.i===active),next=list[pos+step];if(next){active=next.i;shown=false;render()}}render();
+
+    const allWords = courses.flatMap((course) => course.words.map((entry, index) => ({
+      id: `${course.id}-${String(index + 1).padStart(2, "0")}`,
+      courseId: course.id,
+      nepali: entry[0],
+      roman: entry[1],
+      meaning: entry[2],
+      category: entry[3]
+    })));
+    const legacyWords = allWords.filter((word) => word.courseId === "beginner-1");
+    const storedLearned = JSON.parse(localStorage.getItem("nepali-learned") || "[]");
+    const learned = new Set(storedLearned.map((id) =>
+      Number.isInteger(id) && legacyWords[id] ? legacyWords[id].id : id
+    ).filter((id) => allWords.some((word) => word.id === id)));
+    let activeLevel = "beginner";
+    let activeCourseId = courses[0].id;
+    let activeWordId = courses[0].id + "-01";
+    let meaningVisible = false;
+    const $ = (id) => document.getElementById(id);
+
+    function currentCourse() {
+      return courses.find((course) => course.id === activeCourseId);
+    }
+
+    function currentWords() {
+      return allWords.filter((word) => word.courseId === activeCourseId);
+    }
+
+    function filteredWords() {
+      const query = $("search").value.trim().toLocaleLowerCase();
+      return currentWords().filter((word) =>
+        !query || [word.nepali, word.roman, word.meaning, word.category]
+          .some((value) => value.toLocaleLowerCase().includes(query))
+      );
+    }
+
+    function updateCourseOptions() {
+      const levelCourses = courses.filter((course) => course.level === activeLevel);
+      $("courseSelect").replaceChildren(...levelCourses.map((course) => {
+        const option = document.createElement("option");
+        option.value = course.id;
+        option.textContent = course.title;
+        return option;
+      }));
+      if (!levelCourses.some((course) => course.id === activeCourseId)) {
+        activeCourseId = levelCourses[0].id;
+      }
+      $("courseSelect").value = activeCourseId;
+      activeWordId = currentWords()[0].id;
+      meaningVisible = false;
+    }
+
+    function render() {
+      const course = currentCourse();
+      const wordsInCourse = currentWords();
+      const visibleWords = filteredWords();
+      const word = wordsInCourse.find((item) => item.id === activeWordId) || wordsInCourse[0];
+      activeWordId = word.id;
+      const position = visibleWords.findIndex((item) => item.id === word.id);
+      const learnedInCourse = wordsInCourse.filter((item) => learned.has(item.id)).length;
+
+      $("nepali").textContent = word.nepali;
+      $("roman").textContent = word.roman;
+      $("category").textContent = `${levelNames[activeLevel]} · ${word.category}`;
+      $("count").textContent = `${wordsInCourse.indexOf(word) + 1} / ${wordsInCourse.length}`;
+      $("progress").textContent = `全体 ${learned.size} / ${allWords.length} 単語`;
+      $("courseProgress").textContent = `このコースの学習済み ${learnedInCourse} / ${wordsInCourse.length} 単語`;
+      $("listTitle").textContent = course.title;
+      $("meaning").textContent = meaningVisible ? word.meaning : "意味を見るボタンを押してください";
+      $("meaning").classList.toggle("hidden", !meaningVisible);
+      $("reveal").textContent = meaningVisible ? "意味を隠す" : "意味を見る";
+      $("learn").textContent = learned.has(word.id) ? "✓ 学習済み" : "学習済みにする";
+      $("learn").classList.toggle("success", learned.has(word.id));
+      $("prev").disabled = position <= 0;
+      $("next").disabled = position < 0 || position >= visibleWords.length - 1;
+
+      const items = $("items");
+      items.replaceChildren();
+      if (!visibleWords.length) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "該当する単語がありません";
+        items.append(empty);
+        return;
+      }
+      visibleWords.forEach((item) => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        const text = document.createElement("span");
+        const nepali = document.createElement("span");
+        const meaning = document.createElement("span");
+        const mark = document.createElement("span");
+        button.type = "button";
+        button.className = "item";
+        button.setAttribute("aria-current", String(item.id === activeWordId));
+        button.setAttribute("aria-label", `${item.nepali}、${item.meaning}`);
+        text.className = "item-text";
+        nepali.className = "item-word dev";
+        nepali.textContent = item.nepali;
+        meaning.className = "item-meaning";
+        meaning.textContent = item.meaning;
+        text.append(nepali, meaning);
+        mark.className = "check";
+        mark.textContent = learned.has(item.id) ? "✓" : "";
+        button.append(text, mark);
+        button.addEventListener("click", () => {
+          activeWordId = item.id;
+          meaningVisible = false;
+          render();
+        });
+        li.append(button);
+        items.append(li);
+      });
+    }
+
+    function move(step) {
+      const visibleWords = filteredWords();
+      const position = visibleWords.findIndex((word) => word.id === activeWordId);
+      const next = visibleWords[position + step];
+      if (next) {
+        activeWordId = next.id;
+        meaningVisible = false;
+        render();
+      }
+    }
+
+    $("levelSelect").addEventListener("change", (event) => {
+      activeLevel = event.target.value;
+      updateCourseOptions();
+      render();
+    });
+    $("courseSelect").addEventListener("change", (event) => {
+      activeCourseId = event.target.value;
+      activeWordId = currentWords()[0].id;
+      meaningVisible = false;
+      render();
+    });
+    $("reveal").addEventListener("click", () => {
+      meaningVisible = !meaningVisible;
+      render();
+    });
+    $("learn").addEventListener("click", () => {
+      if (learned.has(activeWordId)) learned.delete(activeWordId);
+      else learned.add(activeWordId);
+      localStorage.setItem("nepali-learned", JSON.stringify([...learned]));
+      render();
+    });
+    $("search").addEventListener("input", render);
+    $("prev").addEventListener("click", () => move(-1));
+    $("next").addEventListener("click", () => move(1));
+    updateCourseOptions();
+    render();
   </script>
 </body>
 </html>
